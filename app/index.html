@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Chatkluis</title>
+  <meta name="description" content="Chatten zonder cloud: je gesprekken staan alleen op je eigen apparaten. Berichten gaan versleuteld via je eigen doorgeefluik.">
+  <meta name="theme-color" content="#2457a6">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7A1Pnc1JGwAoWO6imUHsDUsea5v4S3sgqQnfV05333g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script>(function(){try{var s=JSON.parse(localStorage.getItem('chatkluis-settings')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='system')r.setAttribute('data-theme',s.theme);if(s.fontScale)r.style.setProperty('--scale',s.fontScale/100);if(s.spacing==='wide')r.setAttribute('data-wide','');if(s.readable)r.setAttribute('data-readable','');if(s.motion==='reduce')r.setAttribute('data-reduce-motion','');if(s.bigTargets)r.setAttribute('data-big','')}catch(e){}})();</script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <!-- Eerste start: account maken of koppelen -->
+  <div class="setup" id="setup" hidden></div>
+
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <a class="brand" href="#/gesprekken" aria-label="Chatkluis, naar je gesprekken">
+        <img src="icons/icon.svg" alt="" width="32" height="32">
+        <span>Chatkluis</span>
+      </a>
+      <div class="topbar-right">
+        <a class="safety" id="netBadge" href="#/apparaten" data-state="alone">
+          <span class="safety-icon" id="netIcon"></span>
+          <span class="safety-text" id="netText">Verbinden…</span>
+        </a>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="#/gesprekken" data-view="gesprekken"><span class="ico" data-icon="chat"></span><span>Gesprekken<span class="nav-badge" id="navUnread" hidden></span></span></a>
+      <a href="#/contacten" data-view="contacten"><span class="ico" data-icon="people"></span><span>Contacten</span></a>
+      <a href="#/apparaten" data-view="apparaten"><span class="ico" data-icon="devices"></span><span>Apparaten</span></a>
+      <a href="#/instellingen" data-view="instellingen"><span class="ico" data-icon="gear"></span><span>Instellingen</span></a>
+      <a href="#/hulp" data-view="hulp" class="nav-desktop"><span class="ico" data-icon="help"></span><span>Hulp</span></a>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <!-- Gesprekken -->
+      <section class="view view-chats" id="view-gesprekken" aria-labelledby="h-chats" hidden>
+        <div class="list-pane">
+          <div class="list-head">
+            <h1 id="h-chats" class="view-title">Gesprekken</h1>
+            <button type="button" class="btn btn-primary" id="newChat" aria-keyshortcuts="Alt+N"><span data-icon="plus"></span><span>Nieuw</span></button>
+          </div>
+          <ul class="chat-list" id="chatList" aria-labelledby="h-chats"></ul>
+          <div class="empty" id="chatsEmpty" hidden></div>
+        </div>
+        <div class="chat-pane" id="chatPane">
+          <div class="editor-empty" id="chatPaneEmpty">
+            <div class="editor-empty-art" aria-hidden="true"></div>
+            <p>Kies een gesprek of begin een nieuw gesprek.</p>
+          </div>
+          <article class="chat" id="chat" hidden aria-labelledby="chatTitle">
+            <header class="chat-head">
+              <button type="button" class="btn btn-quiet chat-back" id="chatBack" aria-label="Terug naar gesprekken"><span data-icon="back"></span></button>
+              <span class="avatar" id="chatAvatar" aria-hidden="true"></span>
+              <div class="chat-head-text">
+                <h2 id="chatTitle"></h2>
+                <p id="chatSub" class="muted"></p>
+              </div>
+              <button type="button" class="btn btn-quiet" id="chatInfo" aria-label="Informatie over dit gesprek"><span data-icon="info"></span></button>
+            </header>
+            <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Berichten" tabindex="0"></div>
+            <form class="composer" id="composer">
+              <label for="msgInput" class="sr-only">Bericht</label>
+              <textarea id="msgInput" rows="1" placeholder="Bericht" enterkeyhint="send" maxlength="4000"></textarea>
+              <button class="btn btn-primary send-btn" id="sendBtn" aria-label="Versturen"><span data-icon="send"></span></button>
+            </form>
+            <p class="composer-note" id="composerNote" hidden></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view view-page" id="view-contacten" aria-labelledby="h-contacts" hidden>
+        <h1 id="h-contacts" class="view-title">Contacten</h1>
+        <div id="contactsContent"></div>
+      </section>
+
+      <section class="view view-page" id="view-apparaten" aria-labelledby="h-devices" hidden>
+        <h1 id="h-devices" class="view-title">Apparaten en verbinding</h1>
+        <div id="devicesContent"></div>
+      </section>
+
+      <section class="view view-page" id="view-instellingen" aria-labelledby="h-settings" hidden>
+        <h1 id="h-settings" class="view-title">Instellingen</h1>
+        <div id="settingsContent"></div>
+      </section>
+
+      <section class="view view-page" id="view-hulp" aria-labelledby="h-help" hidden>
+        <h1 id="h-help" class="view-title">Hulp</h1>
+        <div id="helpContent"></div>
+      </section>
+    </main>
+
+    <button type="button" class="fab" id="fab" aria-label="Nieuw gesprek"><span data-icon="plus"></span></button>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="sr-only" id="sr-status" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="sr-alert" role="alert" aria-live="assertive"></div>
+
+  <dialog id="dlg" class="dialog dialog-wide"></dialog>
+  <dialog id="dlg-ask" class="dialog"></dialog>
+
+  <noscript><p class="noscript">Chatkluis heeft JavaScript nodig.</p></noscript>
+</body>
+</html>
