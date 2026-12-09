@@ -12,7 +12,7 @@ import { qrSvg, startScanner, scanImageFile } from './ui/qr.js';
 
 // Adres van de webversie: in de Android-app (die op https://localhost draait)
 // verwijzen uitnodigingslinks hierheen.
-const SITE = 'https://iburgerogt013.github.io/chatkluis/';
+const SITE = 'https://iburgerogt013.github.io/Chatkluis/';
 
 const VIEWS = { gesprekken: 'Gesprekken', contacten: 'Contacten', apparaten: 'Apparaten en verbinding', instellingen: 'Instellingen', hulp: 'Hulp' };
 const AV_COLORS = ['#2457a6', '#1f6f5c', '#8a3fa8', '#b0451f', '#2f6f8f', '#6b5a1e', '#a12a5e', '#3d6b24'];

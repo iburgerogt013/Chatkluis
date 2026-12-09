@@ -59,7 +59,7 @@ npm start          # app + doorgeefluik op http://localhost:8080
 
 ## Installeren
 
-- **Web / iPhone / computer:** zet GitHub Pages aan (Settings → Pages → Source: *GitHub Actions*). De app staat daarna op `https://iburgerogt013.github.io/chatkluis/`. Installeer hem via het browsermenu. Uitnodigingslinks uit de Android-app verwijzen naar dit adres.
+- **Web / iPhone / computer:** zet GitHub Pages aan (Settings → Pages → Source: *GitHub Actions*). De app staat daarna op `https://iburgerogt013.github.io/Chatkluis/`. Installeer hem via het browsermenu. Uitnodigingslinks uit de Android-app verwijzen naar dit adres.
 - **Android-app (APK):** de workflow *Android-app (APK)* bouwt hem automatisch. Stel eenmalig het geheim `ANDROID_SIGNING_PASSWORD` in (minstens 16 tekens), dan installeert elke nieuwe versie als update. Dit werkt net als bij Notitiekluis. Maak een release met een tag zoals `v1.0.0` en de APK wordt eraan gehangen.
 
 ## Testen
