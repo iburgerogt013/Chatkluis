@@ -1,0 +1,21 @@
+{
+  "name": "chatkluis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chat-app zonder cloud: gesprekken staan alleen op je eigen apparaten. Berichten gaan versleuteld via je eigen doorgeefluik.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/*.test.js",
+    "e2e": "node e2e/run.mjs",
+    "android:init": "npx cap add android && node scripts/android-permissions.mjs",
+    "android:build": "npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/cli": "^7.4.0",
+    "@capacitor/core": "^7.4.0"
+  },
+  "engines": { "node": ">=20" }
+}

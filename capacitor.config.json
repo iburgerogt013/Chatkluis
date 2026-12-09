@@ -1,0 +1,13 @@
+{
+  "appId": "nl.chatkluis.app",
+  "appName": "Chatkluis",
+  "webDir": "app",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

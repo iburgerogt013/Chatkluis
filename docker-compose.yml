@@ -1,0 +1,14 @@
+# Doorgeefluik voor Chatkluis én Notitiekluis (bijvoorbeeld op een Synology).
+# Zet server/server.js in dezelfde map als dit bestand, met daarnaast een map "data".
+services:
+  relay:
+    image: node:22-alpine
+    container_name: kluis-relay
+    restart: unless-stopped
+    working_dir: /srv
+    command: ["node", "server.js", "--no-static", "--port", "8080", "--data", "/data"]
+    volumes:
+      - ./server.js:/srv/server.js:ro
+      - ./data:/data
+    ports:
+      - "8787:8080"
